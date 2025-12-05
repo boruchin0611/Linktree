@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chin0611 - Starry Night</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* --- 全局變數 (星空主題) --- */
+        :root {
+            /* 這裡設定一些星空感的顏色 */
+            --glass-bg: rgba(18, 26, 46, 0.65); /* 深藍色半透明背景 */
+            --glass-border: rgba(255, 255, 255, 0.2); /* 淡淡的白邊框 */
+            --card-bg: rgba(0, 0, 0, 0.4); /* 按鈕背景更深一點 */
+            --card-hover: rgba(255, 255, 255, 0.15); /* 滑鼠懸停時微亮 */
+            --text-primary: #ffffff; /* 純白文字 */
+            --text-secondary: #cbd5e0; /* 灰白副標題 */
+            --accent-color: #f6e05e; /* 星光金 (Highlight用) */
+            --glow-shadow: 0 0 10px rgba(255, 255, 255, 0.3); /* 發光特效 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            /* 設定背景圖片 */
+            background: url('bg.jpg') no-repeat center center fixed; 
+            background-size: cover; /* 讓圖片填滿整個螢幕 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-primary);
+            padding: 20px;
+        }
+
+        /* --- 主容器 --- */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            /* 深色毛玻璃效果 */
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px); /* 模糊背景，讓文字更清楚 */
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- 頭像與簡介區 --- */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            /* 頭像外圈加上光暈，像星球一樣 */
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); 
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+
+        .username {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* 文字陰影增加可讀性 */
+        }
+
+        .bio-text {
+            font-size: 0.95rem; 
+            opacity: 0.9; 
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        /* --- 關於我 (透明標籤) --- */
+        .about-me {
+            margin-top: 20px;
+            padding: 20px 15px;
+            /* 這裡用更淡的白色透明背景 */
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            width: 100%;
+        }
+
+        .about-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--accent-color); /* 星光色 */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(246, 224, 94, 0.5);
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.15); /* 半透明標籤 */
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            cursor: default;
+            border: 1px solid transparent;
+        }
+
+        .tag:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color); /* 發光效果 */
+            transform: translateY(-2px);
+        }
+
+        /* --- 連結按鈕區 --- */
+        .links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            /* 深色透明卡片 */
+            background-color: var(--card-bg);
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            background-color: var(--card-hover);
+            border-color: var(--accent-color); /* Hover 時邊框變金色 */
+            box-shadow: 0 0 15px rgba(246, 224, 94, 0.2); /* 金色光暈 */
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 1.4rem;
+            color: #fff; /* 圖示預設白色 */
+            transition: 0.3s;
+        }
+        
+        .link-card:hover .icon-box {
+            background: #fff;
+            color: #1a202c; /* Hover 時圖示變深色，背景變亮 */
+        }
+
+        .link-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .link-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        .link-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            font-weight: 300;
+        }
+        
+        /* 連結標題在 Hover 時變色 */
+        .link-card:hover .link-title {
+            color: var(--accent-color);
+        }
+
+        /* 底部版權 */
+        .footer {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            opacity: 0.5;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. 個人資料 -->
+        <div class="profile-section">
+            <!-- 大頭貼 (請確認檔名為 avatar.jpg) -->
+            <img src="avatar.jpg" alt="Chin Avatar" class="avatar">
+            
+            <h1 class="username">Chin Huang</h1>
+            <p class="bio-text">熱愛探索新知與技術 🔭</p>
+
+            <!-- 關於我 & 關鍵字 -->
+            <div class="about-me">
+                <div class="about-title"><i class="fa-solid fa-star"></i> About Me</div>
+                <div class="tag-cloud">
+                    <span class="tag"># AI 應用</span>
+                    <span class="tag"># 烘焙料理</span>
+                    <span class="tag"># 日本娛樂</span>
+                    <span class="tag"># 個人成長</span>
+                    <span class="tag"># 城市夜景 🌃</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 連結列表 -->
+        <div class="links">
+            
+            <!-- 1. 方格子 -->
+            <a href="http://vocus.cc/salon/65c7b445fd897800012c86eb" target="_blank" class="link-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <div class="link-text">
+                    <span class="link-title">方格子部落格</span>
+                    <span class="link-desc">記錄自我成長、書評筆記、課程心得與工作體悟。</span>
+                </div>
+            </a>
+
+            <!-- 2. LinkedIn -->
+            <a href="http://www.linkedin.com/in/chin-huang-386831237" target="_blank" class="link-card">
+                <div class="icon-box">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div class="link-text">
+                    <span class="link-title">LinkedIn 專業履歷</span>
+                    <span class="link-desc">分享專業知識與 AI 應用實例。</span>
+                </div>
+            </a>
+
+            <!-- 3. Threads -->
+            <a href="https://www.threads.com/@9l_boru0611" target="_blank" class="link-card">
+                <div class="icon-box">
+                    <i class="fa-brands fa-threads"></i>
+                </div>
+                <div class="link-text">
+                    <span class="link-title">Threads</span>
+                    <span class="link-desc">紀錄我的日娛追星軌跡。</span>
+                </div>
+            </a>
+
+            <!-- 4. Instagram -->
+            <a href="https://www.instagram.com/9l_boru0611/" target="_blank" class="link-card">
+                <div class="icon-box">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="link-text">
+                    <span class="link-title">Instagram</span>
+                    <span class="link-desc">個人生活 / 日常廢文 / 追星。</span>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © 2024 Chin Huang
+        </div>
+    </div>
+
+</body>
+</html>
