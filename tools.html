@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chin Huang - AI 工具作品集</title>
+<style>
+  :root{
+    --sky-deep: #0b0f2b;
+    --sky-mid: #141a3d;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.10);
+    --star-gold: #f2c14e;
+    --text-main: #eef0fb;
+    --text-soft: #b9bfe0;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.9) 0, transparent 50%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.7) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 85% 60%, rgba(255,255,255,0.8) 0, transparent 50%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.6) 0, transparent 50%),
+      radial-gradient(1px 1px at 10% 65%, rgba(255,255,255,0.7) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 60% 45%, rgba(255,255,255,0.9) 0, transparent 50%),
+      linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 100%);
+    background-attachment: fixed;
+    font-family: "Noto Sans TC","Hiragino Sans","PingFang TC",-apple-system,sans-serif;
+    color: var(--text-main);
+    display:flex;
+    justify-content:center;
+    padding: 48px 20px 60px;
+  }
+
+  .page{
+    width:100%;
+    max-width: 640px;
+  }
+
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color: var(--text-soft);
+    text-decoration:none;
+    font-size:14px;
+    margin-bottom: 28px;
+    transition: color .2s ease;
+  }
+  .back-link:hover{ color: var(--star-gold); }
+
+  .header{
+    text-align:center;
+    margin-bottom: 40px;
+  }
+
+  .avatar{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    object-fit:cover;
+    border: 2px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 24px rgba(242,193,78,0.25);
+  }
+
+  .header h1{
+    font-size: 22px;
+    margin: 16px 0 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .header p{
+    color: var(--text-soft);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing: 2px;
+    color: var(--star-gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    text-decoration:none;
+    color: inherit;
+    display:block;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:3px; height:100%;
+    background: var(--star-gold);
+    opacity:0;
+    transition: opacity .18s ease;
+  }
+
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(242,193,78,0.4);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .card:hover::before{ opacity:1; }
+
+  .card-title{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+
+  .arrow{
+    color: var(--star-gold);
+    font-size:16px;
+    transition: transform .18s ease;
+  }
+  .card:hover .arrow{ transform: translateX(4px); }
+
+  .card-desc{
+    font-size:13.5px;
+    color: var(--text-soft);
+    line-height:1.5;
+  }
+
+  .footer{
+    text-align:center;
+    margin-top: 48px;
+    font-size:12px;
+    color: rgba(255,255,255,0.35);
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <a class="back-link" href="./">&larr; 回到主頁</a>
+
+    <div class="header">
+      <img class="avatar" src="https://boruchin0611.github.io/Linktree/avatar.jpg" alt="Chin Avatar">
+      <div class="eyebrow">Tools & Side Projects</div>
+      <h1>AI 工具作品集</h1>
+      <p>親手打造的小工具,一頁看完全部</p>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="https://boruchin0611.github.io/PUNCH-CLOCK-EXCHANGE/" target="_blank" rel="noopener">
+        <div class="card-title">打卡換算所 <span class="arrow">→</span></div>
+        <div class="card-desc">算出你的真實時薪,看清每一分鐘的價值</div>
+      </a>
+
+      <a class="card" href="https://boruchin0611.github.io/Newgraduatepiggybank/" target="_blank" rel="noopener">
+        <div class="card-title">小豬撲滿 <span class="arrow">→</span></div>
+        <div class="card-desc">新鮮人理財第一課,陪你存出安心的緊急備用金</div>
+      </a>
+
+      <a class="card" href="https://boruchin0611.github.io/bullettrain-sorter/" target="_blank" rel="noopener">
+        <div class="card-title">超特急歌曲喜好排名器(172首歌) <span class="arrow">→</span></div>
+        <div class="card-desc">8號車專屬,排出你心中的超特急神曲順位</div>
+      </a>
+
+      <a class="card" href="https://boruchin0611.github.io/Linktree/" target="_blank" rel="noopener">
+        <div class="card-title">Linktree 頁面 <span class="arrow">→</span></div>
+        <div class="card-desc">簡單好上手,你的個人連結頁也能這樣做</div>
+      </a>
+
+    </div>
+
+    <div class="footer">© 2024 Chin Huang</div>
+  </div>
+</body>
+</html>
